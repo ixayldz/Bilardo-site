@@ -85,8 +85,11 @@ function link(address) {
 function connect(config) {
   const service=link(config.server), download=link(config.download);
   const note = 'Çevrimiçi kayıt henüz açılmadı. Antrenman için hesap gerekmez.';
-  $('#status').textContent = service ? 'Web’de oluşturduğun hesapla oyuna giriş yapabilirsin.' : note;
+  const limited = service && config.registration === 'team';
+  $('#status').textContent = limited ? 'Çevrimiçi maçlar test aşamasında. Şimdilik yalnızca proje ekibine doğrulama e-postası gönderiliyor. Antrenman herkese açık.' :
+    service ? 'Web’de oluşturduğun hesapla oyuna giriş yapabilirsin.' : note;
   for (const el of document.querySelectorAll('[data-register]')) {
+    if (limited) el.textContent = 'Ekip kaydı';
     if (service) el.href=new URL('/kayit', service);
     else el.onclick = e => { e.preventDefault(); info('Çevrimiçi kayıt', note); };
   }
