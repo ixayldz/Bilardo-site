@@ -4,7 +4,7 @@ Bu klasör ayrı bir GitHub deposunun kök dizini olarak hazırlandı. GitHub Pa
 
 1. Klasörün içeriğini, gizli `.github` dizini dahil, sitenin GitHub deposuna koy. Varsayılan dal `main`.
 2. Depoda **Settings → Pages → Source** altında **GitHub Actions** seç. Ardından **Actions → Bilardo Pages → Run workflow** ile ilk yayını çalıştır.
-3. Windows paketini herkese açık depoda **Releases** bölümüne tam olarak `Bilardo-Windows.zip` adıyla ekle. Sürümü taslak veya ön sürüm bırakma. Yayınlanınca iş akışı en son sürümdeki ZIP bağlantısını ve boyutunu otomatik olarak ekler. Eksikse indirme düğmesi durumu açıklar.
+3. Windows paketini herkese açık depoda **Releases** bölümüne tam olarak `Bilardo-Windows.zip` adıyla ekle. Sürümü taslak veya ön sürüm bırakma. Bilardo Release iş akışı paketi doğrular. Ardından Bilardo Pages, main dalından en son sürümün ZIP bağlantısını ve boyutunu yayımlar. Paket sonradan eklenirse Bilardo Pages iş akışını main dalında elle başlat. Eksikse indirme düğmesi durumu açıklar.
 4. Oyun sunucusu seçilince `public/bilardo.json` içinde `server` alanına HTTPS kök adresini yaz. Aynı ayarla masaüstü paketini tekrar oluştur ve yeni sürüme yükle. Boş adres çevrimdışı sürüm anlamına gelir.
 
 ## Hesaplar

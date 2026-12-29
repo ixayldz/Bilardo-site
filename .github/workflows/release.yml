@@ -1,0 +1,12 @@
+name: Bilardo Release
+on:
+  release:
+    types: [published, edited]
+permissions: {}
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sürümde Windows paketini denetle
+        run: |
+          jq -e '.release.assets | any(.name == "Bilardo-Windows.zip" and .state == "uploaded" and .size > 0)' "$GITHUB_EVENT_PATH"
