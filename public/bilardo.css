@@ -45,6 +45,13 @@ p{color:var(--fog);font-size:1.135rem;line-height:1.65;text-wrap:pretty}
 .section{padding:clamp(72px,8.5vw,144px) 0}
 .eyebrow{font-size:.9rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase;margin-bottom:20px}
 h2{font-size:clamp(2.35rem,4.1vw,4.6rem);line-height:1.08;margin-bottom:24px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,30px);margin-top:42px}
+.games article{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.games img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.games h3{font-size:1.5rem;margin:24px 26px 0}
+.games p{font-size:1.03rem;margin:10px 26px 20px}
+.games small{color:var(--lime);font-size:.95rem;font-weight:600;margin:auto 26px 26px}
+#oyunlar{padding-bottom:0}
 .rule,.faq,.controls{display:grid;align-items:center;gap:7%}
 .rule{grid-template-columns:39% 54%}
 .rule p+p{margin:14px 0 30px}
@@ -97,6 +104,7 @@ dialog p{font-size:1rem;margin:17px 0 28px}
  h1{font-size:clamp(3.6rem,12.4vw,5.2rem)}
  .gallery{bottom:8px;gap:6px}.gallery span{font-size:.875rem}
  .thumb{height:48px;width:69px}
+ .games{grid-template-columns:1fr}
  .rule,.controls,.faq{grid-template-columns:1fr;gap:36px}.controls{gap:0; margin-top:25px}
  .section{padding:65px 0}.rule p{font-size:1.03rem}.club{padding:74px 0;background-position:68% center}
  .club:before{background:linear-gradient(90deg,#060e1cf7,#060e1c77)}

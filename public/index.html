@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bilardo ile Windows’ta üç bant oyna. Hesapsız antrenman yap, kendi masanı aç ve arkadaşlarınla maç yap.">
+  <meta name="description" content="Bilardo ile Windows’ta 3 bant, 4 top ve Amerikan 8 top oyna. Hesapsız antrenman yap, kendi masanı aç ve arkadaşlarınla maç yap.">
   <meta name="theme-color" content="#080f1b">
-  <title>Bilardo · Windows için üç bant</title>
+  <title>Bilardo · 3 bant, 4 top ve Amerikan bilardo</title>
   <link rel="icon" href="./img/simge.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./bilardo.css">
   <script defer src="./menu.js"></script>
@@ -18,7 +18,7 @@
     <div class="wrap bar">
       <a class="brand" href="#ana"><img src="./img/simge.svg" width="37" height="37" alt="">Bilardo</a>
       <nav id="nav" aria-label="Ana menü">
-        <a href="#oyun">Oyun</a><a href="./siralama/">Sıralama</a><a href="#kural">Nasıl oynanır?</a><a href="#kontroller">Kontroller</a><a href="#sss">SSS</a>
+        <a href="#oyunlar">Oyunlar</a><a href="./siralama/">Sıralama</a><a href="#kural">Nasıl oynanır?</a><a href="#kontroller">Kontroller</a><a href="#sss">SSS</a>
       </nav>
       <a class="button small" href="#kayit" data-register>Hesap oluştur</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -29,8 +29,8 @@
       <img id="hero-photo" fetchpriority="high" width="1920" height="1080" src="./img/vurus.jpg" alt="Mavi çuhada vuruşa hazır ıstaka ve üç bilardo topu">
       <div class="wrap hero-body">
         <div class="pitch">
-          <h1>Üç bant.<br><span>Tek vuruş.</span></h1>
-          <p>Falsonu ayarla, açını bul ve ıstakayı sür. Tek başına çalış ya da lobide bir rakiple masaya otur.</p>
+          <h1>Üç oyun.<br><span>Tek ıstaka.</span></h1>
+          <p>3 bant, 4 top ve Amerikan 8 top aynı salonda. Tek başına çalış ya da lobide bir rakiple masaya otur.</p>
           <div class="actions">
             <a class="button" data-download href="#indir"><svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h10v9H1zm12 0h10v9H13zM1 13h10v9H1zm12 0h10v9H13z"/></svg>Windows için indir</a>
             <a class="button outline" href="#kural">Nasıl oynanır?</a>
@@ -40,17 +40,26 @@
         <div class="gallery" aria-label="Oyun içi görüntüler">
           <span id="scene" aria-live="polite">Vuruş anı</span>
           <button class="thumb" type="button" aria-pressed="true" aria-label="Vuruş anı"><img src="./img/vurus.jpg" alt=""></button>
-          <button class="thumb" type="button" aria-pressed="false" aria-label="Yakın plan"><img src="./img/yakin.jpg" alt=""></button>
+          <button class="thumb" type="button" aria-pressed="false" aria-label="Amerikan 8 top"><img src="./img/amerikan.jpg" alt=""></button>
           <button class="thumb" type="button" aria-pressed="false" aria-label="Salon"><img src="./img/salon.jpg" alt=""></button>
         </div>
+      </div>
+    </section>
+    <section class="wrap section" id="oyunlar">
+      <div class="eyebrow">Oyunlar</div>
+      <h2>Masanı seç.</h2>
+      <div class="games">
+        <article><img src="./img/yakin.jpg" width="1920" height="1080" loading="lazy" alt="Mavi çuhada beyaz, sarı ve kırmızı top"><h3>3 bant</h3><p>Üç top, cepsiz masa. İkinci topa ulaşmadan önce en az üç banda değ, sayıyı al.</p><small>5 ile 30 sayı arası</small></article>
+        <article><img src="./img/dort-top.jpg" width="1920" height="1080" loading="lazy" alt="Mavi çuhada beyaz, sarı ve iki kırmızı top"><h3>4 top</h3><p>İki kırmızı 4, üç topun hepsi 20 sayı. Önce banda değersen kazandığın sayı ikiye katlanır.</p><small>20 ile 200 sayı arası</small></article>
+        <article><img src="./img/amerikan.jpg" width="1920" height="1080" loading="lazy" alt="Yeşil çuhada açılış için dizilmiş 15 numaralı top"><h3>Amerikan 8 top</h3><p>Düz veya parçalı grubunu bitir, sonra 8’i söylediğin cebe sok. Altı cepli 9 ayak masada.</p><small>1 ile 5 set arası</small></article>
       </div>
     </section>
     <section class="wrap section rule" id="kural">
       <div>
         <div class="eyebrow">Nasıl oynanır?</div>
-        <h2>Bir sayı nasıl alınır?</h2>
+        <h2>3 bantta sayı nasıl alınır?</h2>
         <p>Bu masada cep yok. Kendi topun diğer iki topa da değmeli. İkinci hedef topa ulaşmadan önce en az üç kez banda çarparsan bir sayı kazanırsın.</p>
-        <p>Sayı aldığında sıra sende kalır. Aynı banda birden fazla kez temas edebilirsin.</p>
+        <p>Sayı aldığında sıra sende kalır. Aynı banda birden fazla kez temas edebilirsin. 4 top ve 8 topun kuralları oyundaki Nasıl oynanır? ekranında.</p>
         <button class="button outline" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg><span>Örnek vuruşu izle</span></button>
       </div>
       <figure class="diagram">
@@ -81,6 +90,7 @@
           <div><dt>Falso ver</dt><dd>Sol tuş + sürükle</dd></div>
           <div><dt>Istaka eğimini değiştir</dt><dd>Sağ tuş + sürükle</dd></div>
           <div><dt>Vuruş yap</dt><dd><kbd>Ctrl</kbd> + geri çek, ileri it</dd></div>
+          <div><dt>Beyazı yerleştir <small>8 top, beyaz eldeyken</small></dt><dd><kbd>R</kbd></dd></div>
         </dl>
         <dl>
           <div><dt>Üstten bak</dt><dd><kbd>Tab</kbd></dd></div>
@@ -88,6 +98,7 @@
           <div><dt>Nişan çizgisi</dt><dd><kbd>F2</kbd></dd></div>
           <div><dt>Nişan yardımı <small>Antrenman</small></dt><dd><kbd>F3</kbd></dd></div>
           <div><dt>Bant modeli <small>Antrenman</small></dt><dd><kbd>F4</kbd></dd></div>
+          <div><dt>8 için cep seç <small>8 top</small></dt><dd><kbd>Q</kbd></dd></div>
         </dl>
       </div>
     </section>
@@ -95,7 +106,7 @@
       <div class="wrap">
         <div class="eyebrow">Çevrimiçi maç</div>
         <h2>Kendi masanı aç.</h2>
-        <p>Hedef sayıyı ve vuruş süresini seç. Arkadaşınla oynamak için masaya şifre koy veya puanlı bir maçta sıralamaya gir.</p>
+        <p>Oyunu, hedefi ve vuruş süresini seç. Arkadaşınla oynamak için masaya şifre koy veya puanlı bir maçta sıralamaya gir.</p>
         <div class="actions">
           <a class="button" href="#kayit" data-register>Hesap oluştur</a>
           <a class="button outline" href="./siralama/">Sıralamayı gör <span aria-hidden="true">→</span></a>
@@ -107,10 +118,11 @@
       <h2>Sık sorulan sorular</h2>
       <div>
         <details><summary>Oyunu nasıl başlatırım?</summary><p>Windows paketini indir. ZIP dosyasının tamamını bir klasöre çıkarıp <b>Bilardo.exe</b> dosyasını aç. Oyun dosyalarını aynı klasörde tut.</p></details>
+        <details><summary>Hangi oyunlar var?</summary><p>3 bant, Türkiye usulü 4 top ve Amerikan 8 top. Üçü de antrenmanda ve çevrimiçi masalarda oynanır. Elo puanın üç oyunda ortaktır.</p></details>
         <details><summary>Hesapsız oynayabilir miyim?</summary><p>Evet. Giriş ekranından Antrenman’ı seç. İnternete bağlanmadan aynı bilgisayarda sırayla da oynayabilirsin.</p></details>
         <details><summary>Web hesabımla oyuna nasıl girerim?</summary><p>Bilardo’da Giriş yap ekranına kayıt sırasında kullandığın e-posta ve şifreyi yaz. Profilim bölümünde oyuncu adını, profil rengini ve tanıtımını düzenleyebilirsin.</p></details>
         <details><summary>Sıralamaya nasıl girerim?</summary><p>Bir puanlı maç tamamladığında oyuncu adın ve maç istatistiklerin <a class="rank-link" href="./siralama/">sıralama sayfasında</a> yer alabilir. Genel liste Elo’ya, aylık liste galibiyet sayısına göre ilk 100 oyuncuyu gösterir.</p></details>
-        <details><summary>Rakibi nasıl bulurum?</summary><p>Lobideki Hemen oyna seçeneği sana en yakın Elo puanına sahip açık ve şifresiz masayı arar. Uygun masa yoksa senin için bir masa açar.</p></details>
+        <details><summary>Rakibi nasıl bulurum?</summary><p>Lobideki Hemen oyna seçeneği sana en yakın Elo puanına sahip açık ve şifresiz masayı arar. Lobide bir oyun seçtiysen yalnız o oyunun masalarına bakar. Uygun masa yoksa senin için bir masa açar.</p></details>
         <details><summary>F3 ile hangi ayar değişir?</summary><p>Antrenmanda Klasik mod yan falsodan doğan sapmayı düzeltir. Profesyonel mod düzeltmenin yarısını uygular. Simülasyon modunda yönü tamamen sen belirlersin.</p></details>
       </div>
     </section>
