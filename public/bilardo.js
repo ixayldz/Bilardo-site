@@ -51,6 +51,17 @@ function info(title, text) {
   $('#dialog-text').textContent = text;
   modal.showModal();
 }
+// E-posta bağlantısından dönüldüğünde site oturum açmaz. Kod URL'de kalmasın.
+function confirmation() {
+  const query = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const failed = query.has('error') || fragment.has('error');
+  if (!failed && !query.has('code') && !fragment.has('access_token')) return;
+  history.replaceState(null, '', location.pathname);
+  if (failed) info('Doğrulama tamamlanamadı', 'Bağlantı geçersiz veya süresi dolmuş olabilir. En son gelen doğrulama e-postasını kontrol et.');
+  else info('Bilardo’ya dön', 'Doğrulama bağlantısını açtın. Bilardo’daki Giriş yap ekranından e-posta adresin ve şifrenle devam edebilirsin.');
+}
+confirmation();
 const local = ['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 async function settings() {
   if (local) {
