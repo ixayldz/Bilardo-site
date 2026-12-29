@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bilardo üç bant oyuncu sıralamasını takip et. Genel Elo liderlerini ve bu ay en çok maç kazanan 100 oyuncuyu gör.">
+  <meta name="theme-color" content="#080f1b">
+  <title>Oyuncu sıralaması · Bilardo</title>
+  <link rel="icon" href="../img/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../bilardo.css">
+  <link rel="stylesheet" href="./siralama.css">
+  <script defer src="../menu.js"></script>
+  <script defer src="./siralama.js"></script>
+</head>
+<body>
+  <a href="#tablo" class="skip">Sıralamaya geç</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../img/simge.svg" width="37" height="37" alt="">Bilardo</a>
+      <nav id="nav" aria-label="Ana menü">
+        <a href="../#oyun">Oyun</a><a href="./" aria-current="page">Sıralama</a><a href="../#kural">Nasıl oynanır?</a><a href="../#kontroller">Kontroller</a><a href="../#sss">SSS</a>
+      </nav>
+      <a class="button small" href="https://github.com/ixayldz/Bilardo-site/releases/latest/download/Bilardo-Windows.zip">Oyunu indir</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="vista">
+      <div class="wrap">
+        <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 9-12 9-12 0zM6 5H2c0 5 2 7 6 7m10-7h4c0 5-2 7-6 7m-4 3v5m-5 1h10"/></svg> Üç bant <b>·</b> İlk 100</div>
+        <h1>Oyuncu sıralaması<span>.</span></h1>
+        <p id="intro">Puanlı maçları tamamla, Elo puanınla ilk 100’e gir.</p>
+      </div>
+    </section>
+    <section class="wrap board" id="tablo" aria-label="Sıralama">
+      <div class="tools">
+        <div class="switch" role="group" aria-label="Dönem">
+          <button data-view="all" aria-pressed="true">Genel</button>
+          <button data-view="month" aria-pressed="false">Bu ay</button>
+        </div>
+        <div class="controls-row">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="query" placeholder="İlk 100’de oyuncu ara" aria-label="İlk 100’de oyuncu ara" type="search" maxlength="14" autocomplete="off" spellcheck="false">
+          </label>
+          <button id="refresh" aria-label="Sıralamayı yenile" title="Sıralamayı yenile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10a9 9 0 0 0-15-5L3 8m0-6v6h6M3 14a9 9 0 0 0 15 5l3-3m0 6v-6h-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sheet">
+        <table aria-label="Puanlı maç sıralaması">
+          <thead><tr><th scope="col">Sıra</th><th scope="col">Oyuncu</th><th scope="col" id="elo" aria-sort="descending">Elo</th><th scope="col" class="stats">Maç</th><th scope="col" class="stats" id="wins"><abbr title="Galibiyet">G</abbr></th><th scope="col" class="stats"><abbr title="Beraberlik">B</abbr></th><th scope="col" class="stats"><abbr title="Mağlubiyet">M</abbr></th><th scope="col" class="pct">Galibiyet %</th><th scope="col" class="points">Puan</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty">
+          <svg class="podium" viewBox="0 0 190 105" aria-hidden="true">
+            <defs>
+              <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#355172"/><stop offset="1" stop-color="#142239"/></linearGradient>
+              <linearGradient id="center" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d1fc59"/><stop offset="1" stop-color="#8abf28"/></linearGradient>
+            </defs>
+            <path d="M6 96h178" stroke="#5d738e"/>
+            <path d="M25 95V61h43v34m54 0V72h43v23" stroke="#6784a5" fill="url(#front)"/>
+            <path d="M68 95V42h54v53" fill="url(#center)"/>
+            <g font-family="system-ui" font-size="16" font-weight="800" text-anchor="middle" fill="#e2ebfa">
+              <text x="46" y="84">2</text><text x="144" y="90">3</text><text x="95" y="78" fill="#102211" font-size="26">1</text>
+            </g>
+            <path d="m95 4 4 9 10 1-7.5 7 2 10L95 26l-8.5 5 2-10-7.5-7 10-1z" fill="#d1fc59"/>
+            <path d="M53 35h9m-4-4v9m73-18h9m-4-5v10M23 46h4m129 0h5" stroke="#93acce" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="empty-title">Sıralama yükleniyor…</h2>
+          <p id="empty-body"></p>
+          <button id="again" class="button small" hidden>Tekrar dene</button>
+        </div>
+        <div class="sheet-foot">
+          <span role="status" id="summary">Sonuçlar alınıyor…</span>
+          <div id="pager" hidden>
+            <button id="prev" aria-label="Önceki sayfa">‹</button><span id="page"></span><button id="next" aria-label="Sonraki sayfa">›</button>
+          </div>
+          <span id="updated"></span>
+        </div>
+      </div>
+      <noscript>Sıralamayı görüntülemek için JavaScript’i etkinleştir.</noscript>
+      <details class="explain">
+        <summary>Sıralama nasıl hesaplanıyor?</summary>
+        <div>
+          <p><strong>Genel</strong>1000 Elo ile başlarsın. Daha yüksek Elo’ya sahip rakibi yendiğinde daha çok Elo kazanırsın. Beraberlikte Elo değişmez. Eşit Elo’da galibiyet sayısı belirleyicidir.</p>
+          <p><strong>Bu ay</strong>Ayın ilk gününden itibaren Türkiye saatine göre kazanılan puanlı maçlar sayılır. Eşit galibiyette güncel Elo’ya bakılır. İki ölçüt de eşitse her iki listede daha küçük oyuncu numarası öne geçer.</p>
+          <p><strong>Seviye puanı</strong>Galibiyet 20, beraberlik 10, normal mağlubiyet 5 puan kazandırır. Hükmen mağlubiyet puan kazandırmaz. Antrenman ve puansız maçlar sıralamaya girmez.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="../"><img src="../img/simge.svg" width="30" height="30" alt="">Bilardo</a><a href="../#oyun">Oyuna dön</a></div></footer>
+</body>
+</html>

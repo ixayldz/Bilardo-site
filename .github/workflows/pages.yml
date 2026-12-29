@@ -31,7 +31,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          node --check public/menu.js
           node --check public/bilardo.js
+          node --check public/siralama/siralama.js
+          test -s public/siralama/index.html && test -s public/siralama/siralama.css
           node release.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
